@@ -316,7 +316,7 @@ impl ChainPos {
         }
     }
 
-    fn our_pieces(&self) -> u64 {
+    pub fn our_pieces(&self) -> u64 {
         let (lo, hi) = if self.white_stm { (0, 6) } else { (6, 12) };
         let mut out = 0u64;
         for bb in &self.bb[lo..hi] {
@@ -325,7 +325,7 @@ impl ChainPos {
         out
     }
 
-    fn their_pieces(&self) -> u64 {
+    pub fn their_pieces(&self) -> u64 {
         let (lo, hi) = if self.white_stm { (6, 12) } else { (0, 6) };
         let mut out = 0u64;
         for bb in &self.bb[lo..hi] {
@@ -334,7 +334,7 @@ impl ChainPos {
         out
     }
 
-    fn piece_at(&self, s: usize) -> u8 {
+    pub fn piece_at(&self, s: usize) -> u8 {
         piece_on(&self.bb, s)
     }
 
@@ -454,7 +454,11 @@ impl ChainPos {
                 }
                 self.bb[pi as usize] &= !bit(from);
                 if mv.promotion != 0 {
-                    let promo_pi = (if white_mover { 0 } else { 6 }) + (mv.promotion - 1);
+                    let promo_pi = if white_mover {
+                        mv.promotion
+                    } else {
+                        6 + mv.promotion
+                    };
                     self.bb[promo_pi as usize] |= bit(to);
                 } else {
                     self.bb[pi as usize] |= bit(to);
