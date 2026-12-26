@@ -15,10 +15,10 @@ pub mod search;
 pub mod trace;
 pub mod tt;
 pub mod tune;
+pub mod uci;
 pub mod zobrist;
 
 pub mod nnue;
-mod simd;
 pub mod syzygy;
 pub mod time_management;
 pub mod types;
